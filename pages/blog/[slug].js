@@ -4,10 +4,31 @@ import { serialize } from 'next-mdx-remote/serialize'
 
 export default function Post({ source, frontMatter }) {
   return (
-    <div style={{ padding: '40px' }}>
-      <h1>{frontMatter.title}</h1>
-      <img src={frontMatter.image} alt={frontMatter.title} width="600" />
-      <MDXRemote {...source} />
+    <div
+      style={{
+        maxWidth: '900px',
+        margin: '0 auto',
+        padding: '20px',
+      }}
+    >
+      <h1 style={{ fontSize: 'clamp(1.5rem, 5vw, 2.2rem)', marginBottom: '14px' }}>
+        {frontMatter.title}
+      </h1>
+      <img
+        src={frontMatter.image}
+        alt={frontMatter.title}
+        style={{
+          width: '100%',
+          maxWidth: '700px',
+          height: 'auto',
+          borderRadius: '10px',
+          marginBottom: '18px',
+          display: 'block',
+        }}
+      />
+      <div style={{ lineHeight: 1.7, fontSize: 'clamp(1rem, 2.8vw, 1.1rem)' }}>
+        <MDXRemote {...source} />
+      </div>
     </div>
   )
 }
